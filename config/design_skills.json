@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "status": "INTEGRACAO_CONTROLADA",
+  "project": "VACINA 01 — Social Media da Dra. Larissa Pavan",
+  "purpose": "Usar vocabulário de direção de arte e revisão visual em navegador sem substituir Rosé Editorial, gates clínicos ou aprovação humana.",
+  "sources": [
+    {
+      "id": "hallmark",
+      "repository": "Nutlope/hallmark",
+      "url": "https://github.com/Nutlope/hallmark",
+      "pinned_commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "license": "MIT",
+      "role": ["direcao", "composicao", "anti_slop", "redesign_audit"],
+      "install": "npx skills add nutlope/hallmark -g --agent codex"
+    },
+    {
+      "id": "impeccable",
+      "repository": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "pinned_commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "license": "Apache-2.0",
+      "role": ["critique", "typeset", "layout", "polish", "audit", "anti_slop"],
+      "install": "npx impeccable install --providers=codex --scope=project"
+    },
+    {
+      "id": "taste-skill",
+      "skill": "design-taste-frontend",
+      "repository": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "pinned_commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "license": "MIT",
+      "role": ["layout_system", "typography", "browser_consistency", "finish_gate"],
+      "install": "npx skills add https://github.com/Leonxlnx/taste-skill --skill design-taste-frontend"
+    }
+  ],
+  "vacina_adaptation": {
+    "target": "artes sociais e Reels",
+    "bridge": "artboard HTML fiel à peça ou ao frame",
+    "formats": ["1080x1350", "1080x1920"],
+    "browser_limit": "Não prova estética do PNG final, adequação clínica, consentimento ou autorização de publicação.",
+    "no_publication": true,
+    "no_external_contact": true,
+    "no_clinical_override": true
+  },
+  "precedence": [
+    "decisao_humana_especifica_da_peca",
+    "config/brand_lock.json",
+    "ENGINE_LOCK_V1_1.md e QA_GATE_V1_1.md",
+    "validacao_clinica_da_Larissa",
+    "design_direction_layer",
+    "defaults_das_skills_externas"
+  ],
+  "pipeline": [
+    "ORQ-00",
+    "DESIGN-DIRECTION-ORQ",
+    "Hallmark",
+    "Impeccable",
+    "Taste Skill",
+    "ART-05",
+    "QA-09",
+    "validacao_clinica",
+    "aprovacao_humana"
+  ],
+  "browser_requirements": {
+    "node": "22+ recomendado pelo Taste; 18+ pelo Hallmark",
+    "browser": "Chrome, Edge ou Chromium",
+    "status": "NAO_EXECUTADO_NESTA_INTEGRACAO"
+  }
+}
