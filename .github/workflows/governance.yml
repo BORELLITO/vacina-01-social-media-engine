@@ -1,0 +1,38 @@
+name: VACINA 01 - Governance and token economy
+
+on:
+  push:
+    paths:
+      - "config/**"
+      - "runtime/context_manifest.py"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/**"
+      - "ENGINE_LOCK_V1_1.md"
+      - "docs/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  governance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run governance audit
+        run: python scripts/governance_audit.py --json-out /tmp/GOVERNANCE_AUDIT.json
+      - name: Build status context receipt
+        run: python runtime/context_manifest.py --mode STATUS --out /tmp/CONTEXT_STATUS.json
+      - name: Run full deterministic tests
+        run: python -m unittest discover -s tests -v
+      - name: Print receipts
+        if: always()
+        run: |
+          test ! -f /tmp/GOVERNANCE_AUDIT.json || cat /tmp/GOVERNANCE_AUDIT.json
+          test ! -f /tmp/CONTEXT_STATUS.json || cat /tmp/CONTEXT_STATUS.json
