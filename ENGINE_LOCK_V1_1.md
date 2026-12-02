@@ -37,7 +37,7 @@ Este repositório é a fonte técnica do motor operacional. A Library e o Google
 
 ## Leitura do GitHub
 
-A existência do repositório foi verificada na interface web. A API/conector GitHub retornou 404 nesta auditoria; portanto, essa leitura automática não deve ser tratada como evidência até ser corrigida. Se a leitura técnica não puder ser comprovada por uma rota confiável, bloquear nova produção.
+Na auditoria de 02/12/2026, a leitura do repositório e da branch de trabalho foi comprovada por rota técnica. Esta é uma nota de auditoria, não um recibo permanente: cada execução deve confirmar branch, commit e arquivos atuais. Se a leitura técnica falhar em uma execução futura, bloquear aquela execução e registrar o erro. A leitura do GitHub não prova instalação das skills, sincronização externa, aprovação clínica, aprovação estética ou publicação.
 
 ## Estados independentes
 
