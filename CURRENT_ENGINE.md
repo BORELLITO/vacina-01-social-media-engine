@@ -32,6 +32,10 @@ Não produzir se o carregamento acima não puder ser comprovado. Não misturar v
 - P04 V7: candidata anterior, preservada e sem aprovação final.
 - Próximo passo: registrar o gate humano da arte e da legenda da P05 V4; clínica e publicação permanecem bloqueadas.
 
+## Nota de reconciliação — 02/12/2026
+
+Este arquivo preserva um snapshot operacional de 17/11/2026. Antes de iniciar nova produção, consultar o manifest de contexto e a auditoria de governança. A branch de direção de arte não deve ser tratada como main até revisão e promoção explícitas; o estado de Library/Sheets precisa de recibo atual para ser considerado reconciliado.
+
 ## Regra de arquivo ativo
 
-Somente os nomes acima são carregados como vigentes. Arquivos com os nomes `START_COCKPIT_CURRENT.md`, `ENGINE_LOCK.md`, `QA_GATE.md`, `MANIFEST.md` e `CHANGELOG.md` são históricos/compatibilidade e não substituem os arquivos V4.1.
+Somente os nomes acima são carregados como vigentes. Arquivos com os nomes START_COCKPIT_CURRENT.md, ENGINE_LOCK.md, QA_GATE.md, MANIFEST.md e CHANGELOG.md são históricos/compatibilidade e não substituem os arquivos V4.1.
