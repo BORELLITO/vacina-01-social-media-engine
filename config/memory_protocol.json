@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "status": "CONTRATO_OPERACIONAL",
+  "project": "VACINA 01",
+  "purpose": [
+    "preservar decisões e estado verificável",
+    "permitir continuidade e rollback",
+    "reduzir leitura repetida e consumo de contexto",
+    "impedir alegações de sincronização sem recibo"
+  ],
+  "canonical_sources": [
+    {"id": "github_engine", "system": "GitHub", "scope": "motor, regras, código, gates, manifests e histórico", "proof": "versioned_commit"},
+    {"id": "library_assets", "system": "ChatGPT Library/Drive privado", "scope": "binários, referências visuais, consentimentos e provas privadas", "proof": "asset_id_and_sha256"},
+    {"id": "operational_sheet", "system": "Google Sheets", "scope": "estado editorial, aprovações, pendências e métricas", "proof": "explicit_update"},
+    {"id": "human_decisions", "system": "Borelli/Larissa", "scope": "decisões superiores, validação clínica e aprovação final", "proof": "record_before_next_phase"}
+  ],
+  "precedence": [
+    "decision_specific_and_recent",
+    "exact_approved_asset_and_sha256",
+    "prompt_and_engine_lock",
+    "canonical_memory_record",
+    "operational_sheet",
+    "research_and_legacy_documents"
+  ],
+  "write_back_triggers": ["new_decision", "approval_or_rejection", "new_asset_or_asset_replacement", "version_created", "qa_result", "clinical_validation", "publication_confirmation", "cost_or_license_event", "conflict_or_rollback"],
+  "required_record": ["timestamp", "piece_id", "version", "status_before", "status_after", "exact_file_or_asset", "sha256_when_applicable", "actor", "evidence", "reason", "blockers", "rollback_reference"],
+  "conflict_policy": {
+    "default": "BLOCK_AND_RECORD",
+    "never": ["merge silently", "promote a proposal to approval", "treat chat memory as exact proof", "overwrite an approved binary without a new version", "claim external sync without a receipt"],
+    "resolution_record": ["conflict_id", "sources_compared", "decision_owner", "resolution", "timestamp", "evidence"]
+  },
+  "token_economy": {
+    "default_mode": "STATUS",
+    "read_minimum_context": true,
+    "full_master_only_for": ["START", "PRODUCAO", "AUDITORIA"],
+    "use_hashes_before_re_reading": true,
+    "reuse_same_turn_evidence": true,
+    "never_send": ["binary_assets_when_sha_is_sufficient", "duplicate_legacy_documents", "full_history_when_canonical_snapshot_exists", "credentials_or_private_contact_data"],
+    "summarize_after_phase": true
+  },
+  "automation_truth": {
+    "memory_write_back_to_library_or_sheets": "NOT_CONNECTED_IN_REPOSITORY",
+    "github_versioning": "AVAILABLE",
+    "deterministic_local_receipts": "AVAILABLE",
+    "llm_subagents": "PROFILES_ONLY_UNLESS_RUNTIME_EVIDENCE_EXISTS",
+    "rule": "Never report automatic sync or active subagents without an observable receipt."
+  }
+}
