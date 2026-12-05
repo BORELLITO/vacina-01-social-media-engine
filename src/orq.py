@@ -9,7 +9,8 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent if HERE.name == "src" else HERE
 VALID_STATES = {'DISCOVERY', 'BRIEFING', 'DIRECAO_VISUAL', 'TESTE_CURTO', 'EDICAO', 'QA', 'APROVACAO', 'PUBLICAVEL', 'PUBLICADO', 'REPROVADO', 'BLOQUEADO'}
 
 
