@@ -7,6 +7,11 @@
     "preservar Rosé Editorial, responsabilidade clínica e aprovação humana",
     "priorizar confiança, conversas qualificadas e agendamentos sem forçar conversão"
   ],
+  "validation": {
+    "formats": ["carousel", "reel", "post", "story"],
+    "objectives": ["authority", "trust", "relationship", "conversion", "awareness"],
+    "claim_types": ["fact", "hypothesis", "clinical_claim"]
+  },
   "modules": {
     "demand_discovery": {
       "categories": ["problems", "desires", "errors", "discoveries", "opportunities"],
