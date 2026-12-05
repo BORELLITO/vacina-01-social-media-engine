@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "status": "CONTRATO_OPERACIONAL",
+  "project": "VACINA 01",
+  "purpose": [
+    "adaptar descoberta editorial, carrosséis e Reels ao motor existente",
+    "preservar Rosé Editorial, responsabilidade clínica e aprovação humana",
+    "priorizar confiança, conversas qualificadas e agendamentos sem forçar conversão"
+  ],
+  "modules": {
+    "demand_discovery": {
+      "categories": ["problems", "desires", "errors", "discoveries", "opportunities"],
+      "recommended_max_ideas": 10,
+      "required_evidence": ["source", "observed_at", "region"],
+      "classification": ["fact", "hypothesis"],
+      "prohibited": ["invented_competitor_data", "invented_trends", "unsupported_results"]
+    },
+    "carousel_architecture": {
+      "min_slides": 3,
+      "max_slides": 8,
+      "required_roles": ["hook", "problem", "development", "cta"],
+      "fixed_slide_count": false,
+      "required_visual_fields": ["text_anchor", "semantic_role", "background_relation"],
+      "background_relations": ["explains", "reinforces", "contextualizes"]
+    },
+    "reel_architecture": {
+      "max_hooks_by_default": 3,
+      "beats": ["interruption", "curiosity", "delivery", "action"],
+      "required_scene_fields": ["duration_s", "visual", "on_screen_text"],
+      "virality_guarantee": false
+    }
+  },
+  "governance": {
+    "brand": "Dra. Larissa Pavan Benato | Vacinação Domiciliar",
+    "visual_direction": "ROSE_EDITORIAL",
+    "clinical_validation_owner": "Dra. Larissa",
+    "human_final_approval_required": true,
+    "publication_default": false,
+    "schedule_default": false,
+    "external_contact_default": false,
+    "keyword_cta_requires_automation": true,
+    "technical_qa_is_not_approval": true
+  }
+}
