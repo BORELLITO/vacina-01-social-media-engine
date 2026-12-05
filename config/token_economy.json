@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "status": "OPERACIONAL",
+  "project": "VACINA 01",
+  "purpose": "Reduzir leitura repetida e contexto desnecessário sem pular gates ou inventar execução.",
+  "principles": [
+    "usar o menor perfil de contexto que resolva a etapa",
+    "comparar hashes antes de reler arquivos imutáveis no mesmo fluxo",
+    "reutilizar evidências já obtidas na mesma etapa",
+    "expandir o contexto somente quando houver bloqueio, conflito ou dependência explícita",
+    "não enviar binários quando hash e manifesto forem suficientes",
+    "não contar estimativa de tokens como medição de cobrança do modelo"
+  ],
+  "profiles": {
+    "STATUS": {"budget_tokens_estimate": 4000, "full_history": false, "allowed_expansion": ["CURRENT_ENGINE.md", "config/decisao_atual.json", "docs/ORQ_00_CONTRATO_OPERACIONAL.md"]},
+    "START": {"budget_tokens_estimate": 12000, "full_history": false, "allowed_expansion": ["Google Sheets", "Library manifest", "conflict source"]},
+    "PRODUCAO": {"budget_tokens_estimate": 9000, "full_history": false, "allowed_expansion": ["piece brief", "approved asset manifest", "clinical source"]},
+    "AUDITORIA": {"budget_tokens_estimate": 16000, "full_history": false, "allowed_expansion": ["changed files", "CI receipt", "conflicting sources"]},
+    "REEL": {"budget_tokens_estimate": 10000, "full_history": false, "allowed_expansion": ["job", "approved media manifest", "watched reference"]}
+  },
+  "selection_rules": [
+    "read config/context_profiles.json first",
+    "load only selected files and emit path, bytes and sha256",
+    "if a selected file hash is unchanged, reuse its receipt instead of rereading full content",
+    "if budget estimate is exceeded, return PASS_WITH_WARNING and list the expansion reason",
+    "never block a safety or clinical gate only to save context"
+  ],
+  "do_not_claim": [
+    "actual model token billing",
+    "automatic Library or Sheets synchronization",
+    "background agents",
+    "publication, scheduling or external contact"
+  ]
+}
