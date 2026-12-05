@@ -31,3 +31,7 @@
 ## Próximo passo único
 
 Registrar as cinco respostas perceptivas da P05 V4, revisar a legenda e encaminhar à Larissa apenas se houver necessidade de validação clínica. Não publicar ainda.
+
+## Nota de reconciliação — 02/12/2026
+
+Este cockpit contém um snapshot de 17/11/2026. Ele não substitui uma leitura atual do GitHub, do estado de decisões ou das fontes operacionais. Use runtime/context_manifest.py --mode START e scripts/governance_audit.py antes de tomar o próximo snapshot como estado atual.

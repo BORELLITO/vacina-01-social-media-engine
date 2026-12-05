@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "status": "SELECTOR_DETERMINISTICO",
+  "profiles": {
+    "STATUS": ["CURRENT_ENGINE.md", "config/memory_protocol.json", "config/decisao_atual.json", "config/brand_lock.json", "config/agentes.json"],
+    "START": ["CURRENT_ENGINE.md", "PROMPT_MESTRE_SOCIAL_MEDIA.md", "MOTOR_V4_1_ADDENDUM.md", "START_COCKPIT_CURRENT_V4_1.md", "ENGINE_LOCK_V1_1.md", "QA_GATE_V1_1.md", "config/memory_protocol.json", "config/context_profiles.json", "config/decisao_atual.json", "config/brand_lock.json", "config/agentes.json", "config/design_skills.json"],
+    "PRODUCAO": ["config/brand_lock.json", "config/decisao_atual.json", "config/memory_protocol.json", "ENGINE_LOCK_V1_1.md", "QA_GATE_V1_1.md", "DESIGN_DIRECTION_LAYER_V1.md", "config/design_skills.json"],
+    "AUDITORIA": ["CURRENT_ENGINE.md", "ENGINE_LOCK_V1_1.md", "QA_GATE_V1_1.md", "config/memory_protocol.json", "config/context_profiles.json", "config/decisao_atual.json", "config/brand_lock.json", "config/agentes.json", "config/design_skills.json"],
+    "REEL": ["config/brand_lock.json", "config/decisao_atual.json", "config/memory_protocol.json", "DESIGN_DIRECTION_LAYER_V1.md", "docs/REEL_2_5D_DIRECAO_V1.md", "docs/REEL_2_5D_PILOTO_MAVIE_GPD_CTA_V1.md", "jobs/R05_MAVIE_REBOOT.json", "QA_GATE_V1_1.md"]
+  },
+  "rules": [
+    "Read only the selected profile unless a blocker requires expansion.",
+    "Compare SHA-256 before rereading unchanged files.",
+    "Read binaries, legacy documents or full history only when the job requires them.",
+    "A profile selects context; it does not prove external sync, approval or publication."
+  ]
+}

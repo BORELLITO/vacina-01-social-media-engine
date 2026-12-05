@@ -26,6 +26,46 @@ jobs:
           python-version: '3.12'
       - name: Testes de gates
         run: python -m unittest discover -s tests -v
+      - name: Instalar FFmpeg para o QA audiovisual
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Smoke test audiovisual determinístico
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          import sys
+          import tempfile
+          from pathlib import Path
+          sys.path.insert(0, str(Path.cwd() / 'runtime'))
+          from visual_qa import audit
+          with tempfile.TemporaryDirectory(prefix='vacina01-ffmpeg-') as tmp:
+              fixture = Path(tmp) / 'fixture.mp4'
+              subprocess.run([
+                  'ffmpeg', '-y', '-hide_banner', '-loglevel', 'error',
+                  '-f', 'lavfi', '-i', 'testsrc2=size=216x384:rate=24:duration=3',
+                  '-f', 'lavfi', '-i', 'anullsrc=channel_layout=mono:sample_rate=48000',
+                  '-t', '3', '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
+                  '-c:a', 'aac', str(fixture),
+              ], check=True)
+              receipt = audit(fixture)
+          checks = {
+              'resolucao': receipt['resolucao'] == '216x384',
+              'fps_positivo': receipt['fps'] > 0,
+              'quadros_processados': receipt['total_frames'] >= 72,
+              'duracao_minima': receipt['duracao_s'] >= 2.5,
+              'sha256_emitido': len(receipt['sha256']) == 64,
+          }
+          assert all(checks.values()), checks
+          result = {
+              'status': 'PASS', 'fixture': 'sintetica-local', 'checks': checks,
+              'audit': receipt,
+              'limites': ['nao comprova qualidade estetica', 'nao comprova validacao clinica', 'nao acessa midia privada', 'nao publica nem envia arquivos'],
+          }
+          Path('reports/CI_FFMPEG_QA.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          print(json.dumps(result, ensure_ascii=False, indent=2))
+          PY
       - name: Validar descoberta sem consumo
         run: python src/orq.py validate jobs/R05_MAVIE_REBOOT.json DISCOVERY
       - name: Orquestrador V2.0 - diagnostico deterministico sem midia privada
