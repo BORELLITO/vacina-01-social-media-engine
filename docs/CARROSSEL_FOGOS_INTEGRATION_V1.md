@@ -6,6 +6,7 @@
 - gate determinístico em runtime/carousel_package_gate.py;
 - testes de contrato, marca, CTA, assets e publicação;
 - capa e slides 2–5 materializados em assets/carousel_fogos/;
+- derivados normalizados 1080×1350 preservados na mesma pasta, com origem e hashes registrados;
 - SHA-256 dos cinco assets registrados no manifesto;
 - perfil CARROSSEL no cockpit e na economia de contexto;
 - registro explícito de agentes, skills, proveniência e limites de execução.
@@ -17,7 +18,7 @@
 3. Validar GANCHO → PROBLEMA → DESENVOLVIMENTO → CTA.
 4. Exigir background semanticamente relacionado ao bloco de texto.
 5. Exigir asset canônico no repositório com estado/hash verificável.
-6. Conferir dimensão contratual 1080×1350 e normalizar fontes divergentes.
+6. Conferir dimensão contratual 1080×1350 e registrar a derivação determinística quando a fonte divergir.
 7. Exigir revisão clínica da Dra. Larissa e aprovação humana final.
 8. Manter publicação, agendamento, contato externo e gastos bloqueados.
 
@@ -30,7 +31,7 @@ python -m unittest discover -s tests -v
 
 - Gancho “NÃO É SÓ MEDO”: aprovado na conversa.
 - Capa e slides 2–5: materializados na branch com SHA-256 e referência Library.
-- Arquivos fonte materializados: 1122×1402 px; o contrato do carrossel permanece 1080×1350 px. A normalização dimensional ainda precisa ser executada e validada.
+- Arquivos fonte originais: 1122×1402 px; derivados normalizados: 1080×1350 px, conferidos por identify e SHA-256 registrado no manifesto. Os originais foram preservados para rollback.
 - Slide 6/CTA: arquivo e copy canônicos ainda não localizados; gate permanece bloqueado.
 - Impeccable, Hallmark, Taste e Browser QA: registrados como referência/pin, sem execução comprovada nesta etapa.
 - Perfis de agentes: incluídos como governança; subagentes LLM não foram executados.
@@ -39,6 +40,6 @@ python -m unittest discover -s tests -v
 
 ## Regra de verdade operacional
 
-Este pacote é uma integração parcial e rastreável, não uma alegação de motor 100% operacional. A promoção só pode ocorrer após o gate retornar PASS, com CTA canônico, assets normalizados em 1080×1350, receipts de QA e aprovação humana/clínica registradas.
+Este pacote é uma integração parcial e rastreável, não uma alegação de motor 100% operacional. A promoção só pode ocorrer após o gate retornar PASS, com CTA canônico, receipts de QA e aprovação humana/clínica registradas.
 
 Nenhuma atualização aqui publica, agenda, contata terceiros, gasta dinheiro ou altera outros projetos.
