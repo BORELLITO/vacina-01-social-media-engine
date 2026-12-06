@@ -4,7 +4,7 @@
   "content_id": "VACINA01_CAROUSEL_FOGOS_REVEILLON",
   "version": "1.0.0",
   "status": "APPROVED_HUMAN_NOT_PUBLISHED",
-  "content_status": "CANONICAL_ASSET_SYNC_PARTIAL_CTA_PENDING",
+  "content_status": "CANONICAL_COPY_APPROVED_ASSET_PENDING",
   "format": "carousel",
   "dimensions": {
     "width": 1080,
@@ -33,7 +33,7 @@
     ],
     "hook": "NÃO É SÓ MEDO",
     "hook_status": "APPROVED_IN_CONVERSATION",
-    "copy_status": "PARTIALLY_RECONCILED_FROM_LIBRARY",
+    "copy_status": "CTA_COPY_APPROVED_BY_BORELLI_PENDING_CLINICAL_VALIDATION",
     "clinical_owner": "Dra. Larissa",
     "clinical_validation": "REPORTED_APPROVED_IN_CONVERSATION_RECEIPT_NOT_IN_REPO"
   },
@@ -141,8 +141,8 @@
     {
       "order": 6,
       "role": "cta",
-      "text": null,
-      "text_state": "PENDING_CANONICAL_COPY",
+      "text": "ANTES DOS FOGOS, PREPARE-SE\nSalve este post para consultar antes do Réveillon.\nSe você ficar em dúvida sobre os cuidados com o seu pet, pode falar comigo.",
+      "text_state": "APPROVED_BY_BORELLI_PENDING_CLINICAL_VALIDATION",
       "asset": "slide-06-cta-fogos.png",
       "asset_state": "PENDING_CANONICAL_FILE",
       "background_relation": "contextualizes"
@@ -151,9 +151,10 @@
   "signature": "Dra. Larissa Pavan Benato | Médica Veterinária | CRMV-SP 62.797",
   "approvals": {
     "human_visual": "APPROVED_IN_CONVERSATION",
-    "human_content": "APPROVED_IN_CONVERSATION",
+    "human_content": "APPROVED_BY_BORELLI_PENDING_DRA_LARISSA_CLINICAL_VALIDATION",
     "clinical": "REPORTED_APPROVED_BY_DRA_LARISSA_IN_CONVERSATION_RECEIPT_NOT_IN_REPO",
-    "publication": "BLOCKED"
+    "publication": "BLOCKED",
+    "cta_copy": "APPROVED_BY_BORELLI_PENDING_DRA_LARISSA_CLINICAL_VALIDATION"
   },
   "skills": {
     "hallmark": "PINNED_NOT_EXECUTED",
@@ -178,7 +179,7 @@
     "deterministic_gate": "runtime/carousel_package_gate.py"
   },
   "qa": {
-    "technical": "BLOCKED_CANONICAL_CTA_AND_RECEIPTS",
+    "technical": "BLOCKED_CANONICAL_CTA_ASSET_AND_RECEIPTS",
     "visual": "APPROVED_IN_CONVERSATION_RECEIPT_NOT_IN_REPO",
     "clinical": "REPORTED_APPROVED_IN_CONVERSATION_RECEIPT_NOT_IN_REPO",
     "impeccable": "REFERENCE_ONLY_NOT_EXECUTED",
@@ -206,5 +207,14 @@
       "human approval does not prove publication approval",
       "skill pin does not prove execution"
     ]
+  },
+  "copy_approval": {
+    "scope": "slide 6 CTA copy only",
+    "approved_by": "Borelli",
+    "approved_at": "2026-12-06 America/Sao_Paulo",
+    "status": "APPROVED_EDITORIALLY_PENDING_DRA_LARISSA_CLINICAL_VALIDATION",
+    "exact_copy": "ANTES DOS FOGOS, PREPARE-SE\nSalve este post para consultar antes do Réveillon.\nSe você ficar em dúvida sobre os cuidados com o seu pet, pode falar comigo.",
+    "visual_asset": "PENDING_CANONICAL_FILE",
+    "publication": "BLOCKED"
   }
 }
