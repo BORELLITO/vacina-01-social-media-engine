@@ -4,14 +4,33 @@
   "content_id": "VACINA01_CAROUSEL_FOGOS_REVEILLON",
   "version": "1.0.0",
   "status": "APPROVED_HUMAN_NOT_PUBLISHED",
-  "content_status": "CANONICAL_PARTIAL_ASSET_SYNC_PENDING",
+  "content_status": "CANONICAL_ASSET_SYNC_PARTIAL_CTA_PENDING",
   "format": "carousel",
-  "dimensions": {"width": 1080, "height": 1350, "unit": "px"},
+  "dimensions": {
+    "width": 1080,
+    "height": 1350,
+    "unit": "px"
+  },
   "brand": "Dra. Larissa Pavan Benato | Vacinação Domiciliar",
   "visual_direction": "ROSE_EDITORIAL",
-  "visual_rules": ["clean", "acolhedora", "elegante", "premium", "profissional", "menos_rosa", "hook_grande", "hierarquia_confortavel", "background_semantico"],
+  "visual_rules": [
+    "clean",
+    "acolhedora",
+    "elegante",
+    "premium",
+    "profissional",
+    "menos_rosa",
+    "hook_grande",
+    "hierarquia_confortavel",
+    "background_semantico"
+  ],
   "narrative": {
-    "structure": ["GANCHO", "PROBLEMA", "DESENVOLVIMENTO", "CTA"],
+    "structure": [
+      "GANCHO",
+      "PROBLEMA",
+      "DESENVOLVIMENTO",
+      "CTA"
+    ],
     "hook": "NÃO É SÓ MEDO",
     "hook_status": "APPROVED_IN_CONVERSATION",
     "copy_status": "PARTIALLY_RECONCILED_FROM_LIBRARY",
@@ -24,8 +43,15 @@
       "role": "hook",
       "text": "NÃO É SÓ MEDO",
       "text_state": "APPROVED_IN_CONVERSATION",
-      "asset": "slide-01-capa-nao-e-so-medo.png",
-      "asset_state": "PENDING_CANONICAL_FILE",
+      "asset": "assets/carousel_fogos/Não é só medo.png",
+      "library_file_id": "libfile_60cf191e1ee881918a09531f1da382a3",
+      "sha256": "d11cd41dcc86f78982fc7f998a774e5da837cda92dcda8d98f36dd4ef3c0178e",
+      "asset_state": "REPO_CANONICAL_HASHED",
+      "repo_dimensions": {
+        "width": 1122,
+        "height": 1402,
+        "unit": "px"
+      },
       "background_relation": "contextualizes"
     },
     {
@@ -33,43 +59,63 @@
       "role": "problem",
       "text": "Quando os fogos começam, alguns pets ficam tão assustados que tentam fugir, se machucam e podem até se perder.",
       "text_state": "CONFIRMED_LIBRARY_OCR",
-      "asset": "slide-02-fogos-podem-fazer-pets-fugir.png",
+      "asset": "assets/carousel_fogos/Fogos podem fazer pets fugir.png",
       "library_file_id": "libfile_00d9cbc4495c8191bde6574a830c64a9",
-      "asset_state": "CONFIRMED_LIBRARY_NOT_IN_REPO",
+      "sha256": "7f50063da248ba9ab3b717475574c70331e21b4bf4cad3d915b61be279549120",
+      "asset_state": "REPO_CANONICAL_HASHED",
+      "repo_dimensions": {
+        "width": 1122,
+        "height": 1402,
+        "unit": "px"
+      },
       "background_relation": "explains"
     },
     {
       "order": 3,
       "role": "development",
-      "text": "ANTES DOS FOGOS
-PREPARE O AMBIENTE
-Feche portas e janelas e prepare um cantinho seguro, familiar e confortável para o seu pet.",
+      "text": "ANTES DOS FOGOS\nPREPARE O AMBIENTE\nFeche portas e janelas e prepare um cantinho seguro, familiar e confortável para o seu pet.",
       "text_state": "CONFIRMED_LIBRARY_OCR",
-      "asset": "slide-03-ambiente-seguro-lapidado-v2.png",
+      "asset": "assets/carousel_fogos/slide-03-ambiente-seguro-lapidado-v2.png",
       "library_file_id": "libfile_23c6c94f065c8191bb7fef6de5d40db3",
-      "asset_state": "CONFIRMED_LIBRARY_NOT_IN_REPO",
+      "sha256": "35a40c294962c7749fce02ad09431d466a889a2dc09f84e00d67b8f8eecb4697",
+      "asset_state": "REPO_CANONICAL_HASHED",
+      "repo_dimensions": {
+        "width": 1122,
+        "height": 1402,
+        "unit": "px"
+      },
       "background_relation": "reinforces"
     },
     {
       "order": 4,
       "role": "development",
-      "text": "E SE ELE TENTAR FUGIR?
-Antes dos fogos, confira a coleira. Nome do pet e telefone de contato podem ajudar quem o encontrar a falar com você.",
+      "text": "E SE ELE TENTAR FUGIR?\nAntes dos fogos, confira a coleira. Nome do pet e telefone de contato podem ajudar quem o encontrar a falar com você.",
       "text_state": "CONFIRMED_LIBRARY_OCR",
-      "asset": "slide-04-identificacao-em-dia-lapidado-v2.png",
+      "asset": "assets/carousel_fogos/slide-04-identificacao-em-dia-lapidado-v2.png",
       "library_file_id": "libfile_4e1c6a9420148191a5fc52a736519aee",
-      "asset_state": "CONFIRMED_LIBRARY_NOT_IN_REPO",
+      "sha256": "2d9e9832a5dc13d5879a0dc82cd6951bc71e12bc4752d6944bc5b84bc091cdab",
+      "asset_state": "REPO_CANONICAL_HASHED",
+      "repo_dimensions": {
+        "width": 1122,
+        "height": 1402,
+        "unit": "px"
+      },
       "background_relation": "explains"
     },
     {
       "order": 5,
       "role": "development",
-      "text": "FIQUE POR PERTO
-Durante os fogos, evite deixar seu pet sozinho. Observe como ele reage e mantenha o ambiente o mais calmo possível.",
+      "text": "FIQUE POR PERTO\nDurante os fogos, evite deixar seu pet sozinho. Observe como ele reage e mantenha o ambiente o mais calmo possível.",
       "text_state": "CONFIRMED_LIBRARY_OCR",
-      "asset": "slide-05-fique-por-perto-lapidado-v3.png",
+      "asset": "assets/carousel_fogos/slide-05-fique-por-perto-lapidado-v3.png",
       "library_file_id": "libfile_8395389596288191bc46e03328c71b8b",
-      "asset_state": "CONFIRMED_LIBRARY_NOT_IN_REPO",
+      "sha256": "dc9681813cb58d38ca54ec7ee1fb9280926e04691fa28b532cd9f7e72b4258a6",
+      "asset_state": "REPO_CANONICAL_HASHED",
+      "repo_dimensions": {
+        "width": 1122,
+        "height": 1402,
+        "unit": "px"
+      },
       "background_relation": "reinforces"
     },
     {
@@ -97,23 +143,39 @@ Durante os fogos, evite deixar seu pet sozinho. Observe como ele reage e mantenh
   },
   "agents": {
     "registry": "config/agentes.json",
-    "required_review": ["MEM-01", "SCOUT-02", "BIZ-03", "SCRIPT-04", "ART-05", "VET-07", "QA-09", "GROW-10"],
+    "required_review": [
+      "MEM-01",
+      "SCOUT-02",
+      "BIZ-03",
+      "SCRIPT-04",
+      "ART-05",
+      "VET-07",
+      "QA-09",
+      "GROW-10"
+    ],
     "execution_policy": "declarative_profiles_and_deterministic_gates_only",
     "llm_subagents_executed": [],
     "deterministic_gate": "runtime/carousel_package_gate.py"
   },
   "qa": {
-    "technical": "BLOCKED_ASSET_SYNC_AND_CANONICAL_CTA",
+    "technical": "BLOCKED_CANONICAL_CTA_AND_RECEIPTS",
     "visual": "APPROVED_IN_CONVERSATION_RECEIPT_NOT_IN_REPO",
     "clinical": "REPORTED_APPROVED_IN_CONVERSATION_RECEIPT_NOT_IN_REPO",
     "impeccable": "REFERENCE_ONLY_NOT_EXECUTED",
     "browser": "NOT_EXECUTED"
   },
-  "publication": {"allowed": false, "reason": "human publication approval and exact final package receipt are absent"},
+  "publication": {
+    "allowed": false,
+    "reason": "human publication approval and exact final package receipt are absent"
+  },
   "provenance": {
     "source_system": "ChatGPT Library and conversation decisions",
     "library_sync": "NOT_AUTOMATIC",
-    "repo_media_sync": "PENDING",
-    "do_not_infer": ["library_file_id does not prove GitHub upload", "human approval does not prove publication approval", "skill pin does not prove execution"]
+    "repo_media_sync": "PARTIAL_CANONICAL_ASSET_SYNC",
+    "do_not_infer": [
+      "library_file_id does not prove GitHub upload",
+      "human approval does not prove publication approval",
+      "skill pin does not prove execution"
+    ]
   }
 }
