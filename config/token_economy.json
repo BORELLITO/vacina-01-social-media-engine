@@ -16,7 +16,17 @@
     "START": {"budget_tokens_estimate": 12000, "full_history": false, "allowed_expansion": ["Google Sheets", "Library manifest", "conflict source"]},
     "PRODUCAO": {"budget_tokens_estimate": 9000, "full_history": false, "allowed_expansion": ["piece brief", "approved asset manifest", "clinical source"]},
     "AUDITORIA": {"budget_tokens_estimate": 16000, "full_history": false, "allowed_expansion": ["changed files", "CI receipt", "conflicting sources"]},
-    "REEL": {"budget_tokens_estimate": 10000, "full_history": false, "allowed_expansion": ["job", "approved media manifest", "watched reference"]}
+    "REEL": {"budget_tokens_estimate": 10000, "full_history": false, "allowed_expansion": ["job", "approved media manifest", "watched reference"]},
+    "CARROSSEL": {
+      "budget_tokens_estimate": 8500,
+      "full_history": false,
+      "allowed_expansion": [
+        "approved asset hashes",
+        "clinical source",
+        "human approval receipt",
+        "visual QA receipt"
+      ]
+    }
   },
   "selection_rules": [
     "read config/context_profiles.json first",
