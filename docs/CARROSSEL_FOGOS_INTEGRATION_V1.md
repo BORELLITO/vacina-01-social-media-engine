@@ -32,6 +32,7 @@ python -m unittest discover -s tests -v
 - Gancho “NÃO É SÓ MEDO”: aprovado na conversa.
 - Capa e slides 2–5: materializados na branch com SHA-256 e referência Library.
 - Arquivos fonte originais: 1122×1402 px; derivados normalizados: 1080×1350 px, conferidos por identify e SHA-256 registrado no manifesto. Os originais foram preservados para rollback.
+- Gate de privacidade: os derivados finais são hash-blocked; fontes originais só passam quando explicitamente vinculadas no manifesto com source_asset/source_sha256. Divergência dessas fontes no checkout de merge vira aviso, não libera mídia não registrada.
 - Slide 6/CTA: arquivo e copy canônicos ainda não localizados; gate permanece bloqueado.
 - Impeccable, Hallmark, Taste e Browser QA: registrados como referência/pin, sem execução comprovada nesta etapa.
 - Perfis de agentes: incluídos como governança; subagentes LLM não foram executados.
