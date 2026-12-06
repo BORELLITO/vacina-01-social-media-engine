@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "status": "REFERENCE_ADAPTED_NOT_EXECUTED",
+  "project": "VACINA 01",
+  "purpose": "Registrar como o projeto usa princípios do Impeccable sem transformar uma ferramenta de frontend em prova de QA para artes sociais rasterizadas.",
+  "source": {
+    "repository": "https://github.com/pbakaus/impeccable",
+    "readme": "https://github.com/pbakaus/impeccable/blob/main/README.md",
+    "source_branch": "main",
+    "source_content_blob_sha": "9bdb149803d8271a9960ffddf4055e9c88a12eba",
+    "retrieved_on": "2026-12-06",
+    "license_declared_by_source": "Apache-2.0"
+  },
+  "official_scope": {
+    "primary_target": "frontend_interfaces_and_rendered_ui",
+    "documented_capabilities": ["init", "document", "critique", "audit", "detect", "live"],
+    "deterministic_detector": true,
+    "requires_llm_api_key": false,
+    "validated_for_vacina_raster_social_assets": false
+  },
+  "vacina_adapter": {
+    "mode": "reference_and_local_rules",
+    "load_by_default": false,
+    "external_dependency_installed": false,
+    "execution_receipt_required": true,
+    "principles": [
+      "hierarchy_and_hook_are checked before decoration",
+      "typography, contrast, spacing and responsive readability matter",
+      "remove generic decoration and visual noise",
+      "use semantic backgrounds that reinforce the message",
+      "preserve Rosé Editorial instead of copying another visual identity",
+      "review the rendered artifact at the size actually used"
+    ],
+    "supported_targets_for_optional_external_run": [
+      "frontend_ui",
+      "web_dashboard",
+      "web_component",
+      "native_ui"
+    ],
+    "social_raster_targets_reference_only": [
+      "carousel_png",
+      "post_png",
+      "story_png",
+      "reel_mp4",
+      "social_contact_sheet"
+    ]
+  },
+  "token_economy": {
+    "context_loaded_in_status": false,
+    "context_loaded_in_production": false,
+    "load_only_when": [
+      "the target is a frontend UI",
+      "the user explicitly requests an Impeccable execution",
+      "a reproducible local detector receipt is required"
+    ],
+    "do_not_load_for": [
+      "ordinary social carousel creation",
+      "clinical validation",
+      "approval tracking",
+      "publication or scheduling"
+    ]
+  },
+  "governance": {
+    "human_visual_approval_required": true,
+    "clinical_validation_owner": "Dra. Larissa",
+    "technical_qa_is_not_aesthetic_approval": true,
+    "adapted_principles_are_not_tool_execution": true,
+    "publication_default": false,
+    "prohibited_claims": [
+      "Impeccable foi executado",
+      "a arte foi aprovada pelo Impeccable",
+      "browser QA foi executado",
+      "o detector validou um PNG/JPG social como se fosse uma interface",
+      "a ferramenta substitui aprovação humana, clínica ou regulatória"
+    ]
+  }
+}
