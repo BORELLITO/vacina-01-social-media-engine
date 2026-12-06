@@ -34,6 +34,7 @@ python -m unittest discover -s tests -v
 - Arquivos fonte originais: 1122×1402 px; derivados normalizados: 1080×1350 px, conferidos por identify e SHA-256 registrado no manifesto. Os originais foram preservados para rollback.
 - Gate de privacidade: os derivados finais são hash-blocked; fontes originais só passam quando explicitamente vinculadas no manifesto com source_asset/source_sha256. Divergência dessas fontes no checkout de merge vira aviso, não libera mídia não registrada.
 - Slide 6/CTA: arquivo e copy canônicos ainda não localizados; gate permanece bloqueado.
+- CI técnico do PR #7: 5/5 checks concluídos com sucesso no head `80b00b8` (`80b00b814487518424f8fe295f6fe72e53c14b34`). Isso valida os checks determinísticos do branch, mas não substitui o CTA canônico, receipts nominais, QA visual/browser, validação clínica ou aprovação de merge/publicação.
 - Impeccable, Hallmark, Taste e Browser QA: registrados como referência/pin, sem execução comprovada nesta etapa.
 - Perfis de agentes: incluídos como governança; subagentes LLM não foram executados.
 - Receipts nominais de aprovação clínica/visual: ainda não registrados no repositório.
