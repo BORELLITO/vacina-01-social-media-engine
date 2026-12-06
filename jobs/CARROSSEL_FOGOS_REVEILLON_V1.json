@@ -189,9 +189,29 @@
       "checks_passed": 5,
       "checks_total": 5,
       "provider": "GitHub Actions",
-      "head_sha": "80b00b814487518424f8fe295f6fe72e53c14b34",
-      "observed_at": "2026-12-06T21:56:18Z",
-      "scope": "branch checks only; does not approve CTA, clinical content, visual design, browser QA, publication or merge"
+      "head_sha": "cff11d69dca663f6e5bb800cfd85b16bd80adcba",
+      "observed_at": "2026-12-06T22:58:17Z",
+      "scope": "branch checks only; does not approve CTA, clinical content, visual design, browser QA, publication or merge",
+      "runs": [
+        {
+          "name": "VACINA 01 - QA sem geracao",
+          "run_id": 47713113999,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "VACINA 01 - Painel de revisao",
+          "run_id": 47713114027,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "VACINA 01 - Governance and token economy",
+          "run_id": 47713114017,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
     }
   },
   "publication": {
@@ -201,7 +221,7 @@
   "provenance": {
     "source_system": "ChatGPT Library and conversation decisions",
     "library_sync": "NOT_AUTOMATIC",
-    "repo_media_sync": "CANONICAL_NORMALIZED_ASSETS_SYNCED_CTA_PENDING",
+    "repo_media_sync": "CANONICAL_NORMALIZED_ASSETS_SYNCED_COPY_APPROVED_ASSET_PENDING",
     "do_not_infer": [
       "library_file_id does not prove GitHub upload",
       "human approval does not prove publication approval",
