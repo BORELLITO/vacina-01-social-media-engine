@@ -44,6 +44,12 @@ CANONICAL_ASSET_STATES = {"REPO_CANONICAL_HASHED", "REPO_CANONICAL_VERIFIED"}
 
 
 def canonical_media_registry() -> dict[str, str]:
+    """Return only manifest-declared media and their verified expected hashes.
+
+    Source files retained for rollback are accepted only when the manifest
+    explicitly links them through source_asset/source_sha256. This preserves
+    traceability without allowing arbitrary media into the diff.
+    """
     try:
         manifest = json.loads(CANONICAL_MANIFEST.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
@@ -52,10 +58,13 @@ def canonical_media_registry() -> dict[str, str]:
     for slide in manifest.get("slides", []):
         if not isinstance(slide, dict):
             continue
-        asset = slide.get("asset")
-        digest = slide.get("sha256")
-        if slide.get("asset_state") in CANONICAL_ASSET_STATES and isinstance(asset, str):
-            registry[asset] = digest if isinstance(digest, str) else ""
+        if slide.get("asset_state") not in CANONICAL_ASSET_STATES:
+            continue
+        for path_key, digest_key in (("asset", "sha256"), ("source_asset", "source_sha256")):
+            asset = slide.get(path_key)
+            digest = slide.get(digest_key)
+            if isinstance(asset, str):
+                registry[asset] = digest if isinstance(digest, str) else ""
     return registry
 
 
@@ -159,13 +168,13 @@ def markdown(report: dict) -> str:
         "",
         f"- Veredito: **{verdict}**",
         "- Aprovação humana final: **OBRIGATÓRIA**",
-        f"- Commit: `{report['commit']}`",
+        f"- Commit: {report['commit']}",
         "",
         "## Gates",
     ]
     for item in report["commands"]:
-        lines.append(f"- `{item['label']}`: **{item['status']}**")
-    lines.append(f"- `segurança e privacidade`: **{report['security']['status']}**")
+        lines.append(f"- {item['label']}: **{item['status']}**")
+    lines.append(f"- segurança e privacidade: **{report['security']['status']}**")
     lines += ["", "## Limites", "- Este painel não aprova clínica, estética, publicação, gasto, contato externo ou merge."]
     if report["blockers"]:
         lines += ["", "## Bloqueios"] + [f"- {x}" for x in report["blockers"]]
