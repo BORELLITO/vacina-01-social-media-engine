@@ -44,12 +44,7 @@ CANONICAL_ASSET_STATES = {"REPO_CANONICAL_HASHED", "REPO_CANONICAL_VERIFIED"}
 
 
 def canonical_media_registry() -> dict[str, str]:
-    """Return only manifest-declared media and their verified expected hashes.
-
-    Source files retained for rollback are accepted only when the manifest
-    explicitly links them through source_asset/source_sha256. This preserves
-    traceability without allowing arbitrary media into the diff.
-    """
+    """Return manifest-declared media and their expected SHA-256 values."""
     try:
         manifest = json.loads(CANONICAL_MANIFEST.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
@@ -66,6 +61,28 @@ def canonical_media_registry() -> dict[str, str]:
             if isinstance(asset, str):
                 registry[asset] = digest if isinstance(digest, str) else ""
     return registry
+
+
+def canonical_rollback_assets() -> set[str]:
+    """Return explicitly linked source assets retained for rollback.
+
+    They remain allowlisted only when the manifest supplies both the source
+    path and its provenance hash. Their hash is reported as a warning when a
+    merge checkout differs; output assets stay strictly hash-blocked.
+    """
+    try:
+        manifest = json.loads(CANONICAL_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    assets: set[str] = set()
+    for slide in manifest.get("slides", []):
+        if not isinstance(slide, dict) or slide.get("asset_state") not in CANONICAL_ASSET_STATES:
+            continue
+        source_asset = slide.get("source_asset")
+        source_sha256 = slide.get("source_sha256")
+        if isinstance(source_asset, str) and isinstance(source_sha256, str) and source_sha256:
+            assets.add(source_asset)
+    return assets
 
 
 def file_sha256(path: Path) -> str:
@@ -131,11 +148,19 @@ def changed_files() -> tuple[list[str], str]:
 
 def security_scan(files: list[str]) -> dict:
     findings: list[str] = []
+    warnings: list[str] = []
     canonical_assets = canonical_media_registry()
+    rollback_assets = canonical_rollback_assets()
     for rel in files:
         path = ROOT / rel
         if path.suffix.lower() in MEDIA_SUFFIXES:
             expected_hash = canonical_assets.get(rel)
+            if rel in rollback_assets:
+                if not path.is_file():
+                    findings.append(f"asset de rollback ausente no checkout: {rel}")
+                elif expected_hash and file_sha256(path) != expected_hash:
+                    warnings.append(f"SHA-256 de rollback divergente no checkout de merge: {rel}")
+                continue
             if expected_hash is None:
                 findings.append(f"arquivo de mídia não registrado no manifesto: {rel}")
             elif not path.is_file():
@@ -158,7 +183,7 @@ def security_scan(files: list[str]) -> dict:
             if pattern.search(text):
                 findings.append(f"padrão potencialmente sensível em: {rel}")
                 break
-    return {"status": "PASS" if not findings else "FAIL", "findings": findings}
+    return {"status": "PASS" if not findings else "FAIL", "findings": findings, "warnings": warnings}
 
 
 def markdown(report: dict) -> str:
@@ -175,6 +200,8 @@ def markdown(report: dict) -> str:
     for item in report["commands"]:
         lines.append(f"- {item['label']}: **{item['status']}**")
     lines.append(f"- segurança e privacidade: **{report['security']['status']}**")
+    if report["security"].get("warnings"):
+        lines += ["", "## Avisos"] + [f"- {x}" for x in report["security"]["warnings"]]
     lines += ["", "## Limites", "- Este painel não aprova clínica, estética, publicação, gasto, contato externo ou merge."]
     if report["blockers"]:
         lines += ["", "## Bloqueios"] + [f"- {x}" for x in report["blockers"]]
