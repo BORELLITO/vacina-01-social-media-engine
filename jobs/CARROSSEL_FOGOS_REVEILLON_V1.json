@@ -182,7 +182,16 @@
     "visual": "APPROVED_IN_CONVERSATION_RECEIPT_NOT_IN_REPO",
     "clinical": "REPORTED_APPROVED_IN_CONVERSATION_RECEIPT_NOT_IN_REPO",
     "impeccable": "REFERENCE_ONLY_NOT_EXECUTED",
-    "browser": "NOT_EXECUTED"
+    "browser": "NOT_EXECUTED",
+    "technical_ci": {
+      "status": "PASS",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "provider": "GitHub Actions",
+      "head_sha": "80b00b814487518424f8fe295f6fe72e53c14b34",
+      "observed_at": "2026-12-06T21:56:18Z",
+      "scope": "branch checks only; does not approve CTA, clinical content, visual design, browser QA, publication or merge"
+    }
   },
   "publication": {
     "allowed": false,
