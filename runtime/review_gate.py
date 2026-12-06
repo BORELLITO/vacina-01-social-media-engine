@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -36,6 +37,34 @@ SECRET_PATTERNS = [
     re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
     re.compile(r"(?i)\b(?:api[_-]?key|secret|password|token)\s*[:=]\s*['\"][^'\"]{12,}['\"]"),
 ]
+
+
+CANONICAL_MANIFEST = ROOT / "jobs/CARROSSEL_FOGOS_REVEILLON_V1.json"
+CANONICAL_ASSET_STATES = {"REPO_CANONICAL_HASHED", "REPO_CANONICAL_VERIFIED"}
+
+
+def canonical_media_registry() -> dict[str, str]:
+    try:
+        manifest = json.loads(CANONICAL_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    registry: dict[str, str] = {}
+    for slide in manifest.get("slides", []):
+        if not isinstance(slide, dict):
+            continue
+        asset = slide.get("asset")
+        digest = slide.get("sha256")
+        if slide.get("asset_state") in CANONICAL_ASSET_STATES and isinstance(asset, str):
+            registry[asset] = digest if isinstance(digest, str) else ""
+    return registry
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def command(label: str, args: list[str]) -> dict:
@@ -93,10 +122,19 @@ def changed_files() -> tuple[list[str], str]:
 
 def security_scan(files: list[str]) -> dict:
     findings: list[str] = []
+    canonical_assets = canonical_media_registry()
     for rel in files:
         path = ROOT / rel
         if path.suffix.lower() in MEDIA_SUFFIXES:
-            findings.append(f"arquivo de mídia no diff: {rel}")
+            expected_hash = canonical_assets.get(rel)
+            if expected_hash is None:
+                findings.append(f"arquivo de mídia não registrado no manifesto: {rel}")
+            elif not path.is_file():
+                findings.append(f"asset canônico ausente no checkout: {rel}")
+            elif not expected_hash:
+                findings.append(f"asset canônico sem SHA-256 no manifesto: {rel}")
+            elif file_sha256(path) != expected_hash:
+                findings.append(f"SHA-256 divergente para asset canônico: {rel}")
             continue
         if any(part.lower() in {".env", "secrets", "credentials", "prontuario"} for part in path.parts):
             findings.append(f"caminho sensível no diff: {rel}")
